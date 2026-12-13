@@ -1,10 +1,10 @@
 # Information
 
-**Name:** SHEJA RADAN BORIS  
-**Student ID:** 29096  
+**Name:** Ineza Rutayisire Merveille
+**Student ID:** 29066 
 **Institution:** Adventist University of Central Africa (AUCA)  
 **Course:** Database Development With PL/SQL
-**Date:** December 2025
+**Date:** December 2026
 
 ---
 
