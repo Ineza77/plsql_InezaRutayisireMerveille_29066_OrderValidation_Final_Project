@@ -1,7 +1,7 @@
 # Oracle Pluggable Database Setup Guide
 ## Automated Customer Order Validation System
 **Database:** Oracle 21c Express Edition  
-**PDB Name:** `tue_29096_boris_acovs_db`
+**PDB Name:** `Ineza_29066_Merveille_Rutayisire_db`
 
 ---
 
@@ -34,10 +34,10 @@ system / as sysdba
 ##  What Gets Created
 
 ### 1. **Pluggable Database**
-- **Name:** `tue_29096_boris_acovs_db`
-- **Admin User:** `boris_admin`
+- **Name:** `Ineza_29066_Merveille_Rutayisire_db`
+- **Admin User:** `merveille_admin`
 - **Password:** `admin`
-- **Location:** `C:\APP\ORADATA\XE\tue_29096_boris_acovs_db\`
+- **Location:** `C:\APP\ORADATA\XE\Ineza_29066_Merveille_Rutayisire_db\`
 
 ### 2. **Tablespaces**
 | Tablespace | Size | Auto-Extend | Purpose |
@@ -52,7 +52,7 @@ system / as sysdba
 - **PGA Aggregate Limit:** 1 GB (Maximum PGA)
 
 ### 4. **User Privileges**
-Admin user `boris_admin` granted:
+Admin user `merveille_admin` granted:
 -  DBA role (full database administration)
 -  SYSDBA privilege (super admin access)
 -  CREATE SESSION, CREATE TABLE, UNLIMITED TABLESPACE
@@ -84,10 +84,10 @@ After running the script, verify setup:
 ```sql
 -- 1. Check PDB exists and is open
 SHOW PDBS;
--- Expected: TUE_29096_BORIS_ACOVS_DB - READ WRITE
+-- Expected: INEZA_29066_MERVEILLE_RUTAYISIRE_DB - READ WRITE
 
 -- 2. Switch to PDB
-ALTER SESSION SET CONTAINER = tue_29096_boris_acovs_db;
+ALTER SESSION SET CONTAINER = ineza_29066_merveille_rutayisire_db;
 
 -- 3. Verify tablespaces
 SELECT tablespace_name, file_name, autoextensible 
@@ -99,7 +99,7 @@ SHOW PARAMETER sga_target;
 -- Expected: 1G
 
 -- 5. Verify admin privileges
-SELECT * FROM dba_sys_privs WHERE grantee = 'BORIS_ADMIN';
+SELECT * FROM dba_sys_privs WHERE grantee = 'Merveille_ADMIN';
 -- Expected: DBA, SYSDBA, CREATE SESSION, etc.
 ```
 
@@ -122,11 +122,11 @@ sqlplus boris_admin/admin@localhost:1521/tue_29096_boris_acovs_db as sysdba
 ### SQL Developer Connection
 ```
 Connection Name: DB
-Username: boris_admin
+Username: merveille_admin
 Password: admin
 Hostname: localhost
 Port: 1521
-Service Name: tue_29096_boris_acovs_db
+Service Name: ineza_29096_merveille_rutayisire_db
 ```
 
 ---
@@ -135,7 +135,7 @@ Service Name: tue_29096_boris_acovs_db
 
 All database files stored in:
 ```
-C:\APP\ORADATA\XE\tue_29096_boris_acovs_db\
+C:\APP\ORADATA\XE\ineza_29066_merveille_rutayisire_db\
 ```
 
 **Files Created:**
@@ -149,15 +149,15 @@ C:\APP\ORADATA\XE\tue_29096_boris_acovs_db\
 
 ### Issue: PDB not opening
 ```sql
-ALTER PLUGGABLE DATABASE tue_29096_boris_acovs_db OPEN;
+ALTER PLUGGABLE DATABASE ineza_29066_merveille_rutayisire_db OPEN;
 ```
 
 ### Issue: Cannot connect as SYSDBA
 ```sql
 -- Reconnect to CDB first
 CONNECT / AS SYSDBA
-ALTER SESSION SET CONTAINER = tue_29096_boris_acovs_db;
-GRANT SYSDBA TO boris_admin CONTAINER = CURRENT;
+ALTER SESSION SET CONTAINER = ineza_29066_boris_rutayisire_db;
+GRANT SYSDBA TO merveille_admin CONTAINER = CURRENT;
 ```
 
 ### Issue: Tablespace full
@@ -190,7 +190,7 @@ Pluggable database created
 
 ```
 <img width="960" height="425" alt="CREATE PLUGGABLE DATABASE" src="https://github.com/user-attachments/assets/cef42791-fbfa-44e4-af35-c0256caf1905" />
-**PDB Name:** TUE_29096_BORIS_ACOVS_DB  
+**PDB Name:** INEZA_29066_MERVEILLE_RUTAYISIRE_DB  
 **Status:** MOUNTED initially, then OPENED
 
 ###  Tablespace Creation
